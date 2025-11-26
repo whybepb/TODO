@@ -1,3 +1,3 @@
-import HomeScreen from '../src/screens/Home';
+import App from '../App';
 
-export default HomeScreen;
+export default App;
