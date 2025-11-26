@@ -1,50 +1,120 @@
-# Welcome to your Expo app 👋
+# Todo App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern React Native todo application built with Expo, featuring dark mode, local persistence, and task management.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Add, edit, and delete tasks
+- Mark tasks as complete/incomplete
+- Dark mode support with system theme detection
+- Local data persistence using AsyncStorage
+- Clear all tasks with confirmation
+- Clean, responsive UI with Tailwind CSS (NativeWind)
+- Safe area handling for notch devices
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native with Expo
+- TypeScript
+- NativeWind (Tailwind CSS for React Native)
+- AsyncStorage for local persistence
+- React Navigation
 
-   ```bash
-   npx expo start
-   ```
+## Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js (v14 or higher)
+- npm or yarn
+- Expo CLI (optional, but recommended)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Installation
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Clone or navigate to the project directory:
 
 ```bash
-npm run reset-project
+cd my-todo-app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Running the App
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Start the development server:
 
-## Join the community
+```bash
+npm start
+```
 
-Join our community of developers creating universal apps.
+This will start the Expo Metro bundler. You'll see options to:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Press `i` to open iOS simulator
+- Press `a` to open Android emulator
+- Press `w` to open web version
+- Scan the QR code with Expo Go app on your phone
+
+## Project Structure
+
+```
+/src
+  /components
+    TaskItem.tsx         # Reusable task item component
+  /screens
+    Home.tsx            # Main home screen with task logic
+/app
+  index.tsx             # Entry point
+  _layout.tsx           # Root layout configuration
+App.tsx                 # App wrapper with CSS import
+```
+
+## Key Dependencies
+
+- expo: ^54.0.25
+- react-native: ^0.81.5
+- react-navigation: ^7.1.8
+- nativewind: ^4.2.1
+- @react-native-async-storage/async-storage: ^1.23.1
+- react-native-safe-area-context: ^5.4.0
+
+## Usage
+
+1. **Add Task**: Type in the input field and press the plus button or hit Enter
+2. **Complete Task**: Tap the task to toggle completion status
+3. **Edit Task**: Click the edit icon to modify task text
+4. **Delete Task**: Click the delete icon to remove a task
+5. **Clear All**: Click the delete-sweep button in the header to clear all tasks
+6. **Dark Mode**: Toggle between light and dark themes using the sun/moon icon
+
+## Data Persistence
+
+All tasks are automatically saved to the device using AsyncStorage. When you close and reopen the app, your tasks will be restored.
+
+## Development
+
+### Hot Reload
+
+Changes to files are automatically reflected in the app without full reload.
+
+### Debug
+
+Press `j` in the terminal to open the debugger.
+
+## Building for Production
+
+For iOS:
+
+```bash
+expo build:ios
+```
+
+For Android:
+
+```bash
+expo build:android
+```
+
+## License
+
+MIT
